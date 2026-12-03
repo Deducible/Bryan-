@@ -1,25 +1,33 @@
+import Link from "next/link";
 import { negocio } from "@/lib/negocio";
 
 const enlace = "inline-flex min-h-11 items-center font-medium";
 
+// Los enlaces empiezan con "/" para que también funcionen desde otras páginas,
+// como /seguimiento.
 export default function Encabezado() {
   return (
     <header className="border-b border-borde bg-white">
       <div className="mx-auto flex max-w-[1120px] flex-wrap items-center justify-between gap-3 px-5 py-4">
-        <div className="font-titulo text-xl font-bold">{negocio.nombre}</div>
+        <Link href="/" className="font-titulo text-xl font-bold">
+          {negocio.nombre}
+        </Link>
         <nav aria-label="Principal" className="flex flex-wrap items-center gap-6">
-          <a href="#servicios" className={enlace}>
+          <Link href="/#servicios" className={enlace}>
             Servicios
-          </a>
-          <a href="#proceso" className={enlace}>
+          </Link>
+          <Link href="/#proceso" className={enlace}>
             Cómo funciona
-          </a>
-          <a
-            href="#solicitud"
+          </Link>
+          <Link href="/#seguimiento" className={enlace}>
+            Seguimiento
+          </Link>
+          <Link
+            href="/#solicitud"
             className="inline-flex min-h-11 items-center rounded-lg bg-primario px-5 font-semibold text-white hover:bg-primario-oscuro"
           >
             Solicitar servicio
-          </a>
+          </Link>
         </nav>
       </div>
     </header>
