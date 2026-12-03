@@ -28,7 +28,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="es"
       className={cn("antialiased", inter.variable, spaceGrotesk.variable, "font-sans", geist.variable)}
     >
-      <body>{children}</body>
+      {/* Columna de alto mínimo igual a la pantalla: el <main> de cada página
+          usa flex-1 para empujar el pie de página al fondo cuando hay poco contenido. */}
+      <body className="flex min-h-dvh flex-col">{children}</body>
     </html>
   );
 }

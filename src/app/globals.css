@@ -143,6 +143,26 @@ body {
   --sidebar-ring: oklch(0.556 0 0);
 }
 
+/*
+ * Colores de la marca para los componentes de shadcn en las páginas públicas
+ * (inicio y seguimiento). El panel admin no usa esta clase y mantiene la
+ * paleta neutra. Los valores repiten los de @theme porque "inline" no deja
+ * --color-primario y compañía disponibles como variables en tiempo de ejecución.
+ */
+.tema-marca {
+  --background: #ffffff;
+  --foreground: #111a24; /* tinta */
+  --card: #ffffff;
+  --card-foreground: #111a24; /* tinta */
+  --primary: #1d46c4; /* primario */
+  --primary-foreground: #ffffff;
+  --muted: #f4f6f8; /* fondo */
+  --muted-foreground: #4a5767; /* suave */
+  --border: #dde3ea; /* borde */
+  --input: #7b8798; /* borde-campo */
+  --ring: #1d46c4; /* primario */
+}
+
 @layer base {
   * {
     @apply border-border outline-ring/50;

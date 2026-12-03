@@ -41,75 +41,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { Separator } from "@/components/ui/separator";
 
-type EstadoOrden =
-  | "Ingresado"
-  | "En reparación"
-  | "Arreglado"
-  | "Sin reparación"
-  | "Entregado"
-  | "Garantía"
-  | "Finalizado";
-
-interface OrdenServicio {
-  id: string;
-  cliente: string;
-  rut: string;
-  whatsapp: string;
-  fechaIngreso: string;
-  tipoEquipo: string;
-  marcaModelo: string;
-  razonIngreso: string;
-  diagnostico: string;
-  claveEquipo: string;
-  tecnico: string;
-  estado: EstadoOrden;
-  presupuesto: {
-    descripcion: string;
-    monto: number;
-    estado: "Esperando respuesta" | "Aprobado" | "Pagado";
-  };
-}
-
-const ORDENES_INICIALES: OrdenServicio[] = [
-  {
-    id: "ZT-260101",
-    cliente: "Pablo Mhuss",
-    rut: "18.456.789-0",
-    whatsapp: "+56912345678",
-    fechaIngreso: "2026-11-20",
-    tipoEquipo: "Notebook",
-    marcaModelo: 'Apple MacBook Air 13" M1',
-    razonIngreso: "Pantalla dañada",
-    diagnostico: "Pantalla quebrada.",
-    claveEquipo: "Sin clave",
-    tecnico: "Por asignar",
-    estado: "Entregado",
-    presupuesto: {
-      descripcion: "Cambio de pantalla",
-      monto: 310000,
-      estado: "Pagado",
-    },
-  },
-  {
-    id: "ZT-260102",
-    cliente: "Arta Ete",
-    rut: "19.222.333-4",
-    whatsapp: "",
-    fechaIngreso: "2026-11-28",
-    tipoEquipo: "PC",
-    marcaModelo: "Asus VivoBook",
-    razonIngreso: "Equipo no enciende",
-    diagnostico: "Revisión de placa madre",
-    claveEquipo: "1234",
-    tecnico: "Brayan",
-    estado: "En reparación",
-    presupuesto: {
-      descripcion: "Reparación circuito de carga",
-      monto: 85000,
-      estado: "Aprobado",
-    },
-  },
-];
+import { ORDENES_EJEMPLO, type EstadoOrden, type OrdenServicio } from "@/lib/ordenes";
 
 const BADGE_ESTADO: Record<EstadoOrden, string> = {
   Ingresado: "bg-blue-100 text-blue-800 hover:bg-blue-100 border-blue-200",
@@ -122,7 +54,7 @@ const BADGE_ESTADO: Record<EstadoOrden, string> = {
 };
 
 export default function AdminPanelPage() {
-  const [ordenes, setOrdenes] = useState<OrdenServicio[]>(ORDENES_INICIALES);
+  const [ordenes, setOrdenes] = useState<OrdenServicio[]>(ORDENES_EJEMPLO);
   const [tabActiva, setTabActiva] = useState<"Panel" | "Presupuestos" | "Ventas" | "Finalizadas">("Panel");
   const [filtroEstado, setFiltroEstado] = useState<EstadoOrden | "Total">("Total");
   const [busqueda, setBusqueda] = useState("");
@@ -564,7 +496,12 @@ export default function AdminPanelPage() {
                         <div className="text-xs text-muted-foreground">{orden.tipoEquipo}</div>
                         <div className="font-medium">{orden.marcaModelo}</div>
                       </TableCell>
-                      <TableCell className="text-muted-foreground">{orden.razonIngreso}</TableCell>
+                      {/* El motivo no tiene límite de largo: máximo 2 líneas en la tabla, completo al pasar el mouse. */}
+                      <TableCell className="max-w-[360px] min-w-[220px] whitespace-normal text-muted-foreground">
+                        <span className="line-clamp-2" title={orden.razonIngreso}>
+                          {orden.razonIngreso}
+                        </span>
+                      </TableCell>
                       <TableCell>
                         <Badge variant="outline" className={BADGE_ESTADO[orden.estado]}>
                           {orden.estado}
