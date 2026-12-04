@@ -43,6 +43,7 @@ import { Separator } from "@/components/ui/separator";
 
 import { ORDENES_EJEMPLO, type EstadoOrden, type OrdenServicio } from "@/lib/ordenes";
 import { generarCodigoSeguimiento } from "@/lib/codigoSeguimiento";
+import BotonesCuenta from "@/components/admin/BotonesCuenta";
 import SolicitudesWeb from "@/components/admin/SolicitudesWeb";
 
 const BADGE_ESTADO: Record<EstadoOrden, string> = {
@@ -177,7 +178,7 @@ export default function AdminPanelPage() {
                 <p className="text-xs text-muted-foreground">Gestión de órdenes y reparaciones</p>
               </div>
             </div>
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2">
               <Button variant="outline" size="sm" className="gap-2">
                 <Bell className="w-4 h-4 text-amber-600" />
                 Alarmas
@@ -189,6 +190,8 @@ export default function AdminPanelPage() {
                 <Package className="w-4 h-4" />
                 Inventario
               </Button>
+              <Separator orientation="vertical" className="mx-1 hidden h-6 sm:block" />
+              <BotonesCuenta />
             </div>
           </CardContent>
         </Card>

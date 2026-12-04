@@ -121,7 +121,7 @@ export default function SolicitudesWeb() {
           </p>
         )}
 
-        {!cargando && visibles.length === 0 && (
+        {!cargando && !error && visibles.length === 0 && (
           <div className="flex flex-col items-center gap-2 rounded-lg border border-dashed py-8 text-center text-muted-foreground">
             <Inbox className="w-6 h-6" />
             <p className="text-sm">Todavía no hay solicitudes.</p>
