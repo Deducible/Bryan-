@@ -10,7 +10,7 @@ export default function Seguimiento() {
           ¿Ya dejaste tu equipo?
         </h2>
         <p className="max-w-[560px] text-lg text-claro">
-          Revisa en qué va la reparación con el número de orden que te enviamos
+          Revisa en qué va la reparación con el código de seguimiento que te enviamos
           por WhatsApp.
         </p>
         <div className="mt-2">

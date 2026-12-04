@@ -42,6 +42,8 @@ import { Label } from "@/components/ui/label";
 import { Separator } from "@/components/ui/separator";
 
 import { ORDENES_EJEMPLO, type EstadoOrden, type OrdenServicio } from "@/lib/ordenes";
+import { generarCodigoSeguimiento } from "@/lib/codigoSeguimiento";
+import SolicitudesWeb from "@/components/admin/SolicitudesWeb";
 
 const BADGE_ESTADO: Record<EstadoOrden, string> = {
   Ingresado: "bg-blue-100 text-blue-800 hover:bg-blue-100 border-blue-200",
@@ -94,6 +96,7 @@ export default function AdminPanelPage() {
       const q = busqueda.toLowerCase();
       return (
         o.id.toLowerCase().includes(q) ||
+        o.codigo.toLowerCase().includes(q) ||
         o.cliente.toLowerCase().includes(q) ||
         o.rut.toLowerCase().includes(q) ||
         o.marcaModelo.toLowerCase().includes(q) ||
@@ -109,9 +112,11 @@ export default function AdminPanelPage() {
   };
 
   const handleCrearOrden = () => {
-    const idGenerado = `ZT-260${100 + ordenes.length + 1}`;
+    // Número interno correlativo para el panel y código aleatorio para el cliente.
+    const siguiente = Math.max(0, ...ordenes.map((o) => Number(o.id.replace(/\D/g, "")) || 0)) + 1;
     const creada: OrdenServicio = {
-      id: idGenerado,
+      id: `#${String(siguiente).padStart(4, "0")}`,
+      codigo: generarCodigoSeguimiento(),
       cliente: nuevaOrden.cliente || "Sin nombre",
       rut: nuevaOrden.rut || "Sin registrar",
       whatsapp: nuevaOrden.whatsapp,
@@ -150,9 +155,9 @@ export default function AdminPanelPage() {
       alert("Agrega un número de WhatsApp válido en la ficha del cliente (ej: +56 9 1234 5678).");
       return;
     }
-    const urlSeguimiento = `${window.location.origin}/seguimiento/${orden.id}`;
+    const urlSeguimiento = `${window.location.origin}/seguimiento/${orden.codigo}`;
     const mensaje = encodeURIComponent(
-      `Hola ${orden.cliente}, te escribimos del Servicio Técnico. Puedes consultar el estado de tu orden ${orden.id} (${orden.marcaModelo}) aquí: ${urlSeguimiento}`
+      `Hola ${orden.cliente}, te escribimos del Servicio Técnico. Puedes consultar el estado de tu ${orden.marcaModelo} con el código ${orden.codigo} aquí: ${urlSeguimiento}`
     );
     window.open(`https://wa.me/${telefonoLimpio}?text=${mensaje}`, "_blank");
   };
@@ -187,6 +192,9 @@ export default function AdminPanelPage() {
             </div>
           </CardContent>
         </Card>
+
+        {/* Solicitudes del formulario del inicio */}
+        {!ordenActual && <SolicitudesWeb />}
 
         {/* Tarjetas KPI */}
         {!ordenActual && (
@@ -256,9 +264,18 @@ export default function AdminPanelPage() {
               </div>
               <div className="flex flex-wrap justify-between items-start gap-4">
                 <div>
-                  <Badge variant="outline" className="font-mono mb-1">
-                    {ordenActual.id}
-                  </Badge>
+                  <div className="flex flex-wrap items-center gap-2 mb-1">
+                    <Badge variant="outline" className="font-mono">
+                      Orden {ordenActual.id}
+                    </Badge>
+                    <Badge
+                      variant="secondary"
+                      className="font-mono"
+                      title="Código que recibe el cliente para revisar su orden en /seguimiento"
+                    >
+                      Seguimiento: {ordenActual.codigo}
+                    </Badge>
+                  </div>
                   <CardTitle className="text-2xl">{ordenActual.cliente}</CardTitle>
                   <CardDescription>
                     RUT: {ordenActual.rut} · Ingreso: {ordenActual.fechaIngreso}
@@ -476,7 +493,7 @@ export default function AdminPanelPage() {
               <Table>
                 <TableHeader>
                   <TableRow>
-                    <TableHead>ID</TableHead>
+                    <TableHead>Orden</TableHead>
                     <TableHead>Cliente</TableHead>
                     <TableHead>Equipo</TableHead>
                     <TableHead>Razón de ingreso</TableHead>
@@ -490,7 +507,10 @@ export default function AdminPanelPage() {
                       onClick={() => setOrdenSeleccionadaId(orden.id)}
                       className="cursor-pointer"
                     >
-                      <TableCell className="font-mono text-primary font-semibold">{orden.id}</TableCell>
+                      <TableCell className="font-mono">
+                        <div className="text-primary font-semibold">{orden.id}</div>
+                        <div className="text-xs text-muted-foreground">{orden.codigo}</div>
+                      </TableCell>
                       <TableCell className="font-medium">{orden.cliente}</TableCell>
                       <TableCell>
                         <div className="text-xs text-muted-foreground">{orden.tipoEquipo}</div>

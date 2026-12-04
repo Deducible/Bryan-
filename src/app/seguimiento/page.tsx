@@ -8,7 +8,7 @@ import { negocio } from "@/lib/negocio";
 
 export const metadata: Metadata = {
   title: `Seguimiento de reparación | ${negocio.nombre}`,
-  description: "Revisa en qué va la reparación de tu equipo con tu número de orden.",
+  description: "Revisa en qué va la reparación de tu equipo con tu código de seguimiento.",
 };
 
 export default function PaginaSeguimiento() {
@@ -21,7 +21,7 @@ export default function PaginaSeguimiento() {
             Revisa el estado de tu reparación
           </h1>
           <p className="max-w-[560px] text-lg text-claro">
-            Escribe el número de orden que te enviamos por WhatsApp cuando
+            Escribe el código de seguimiento que te enviamos por WhatsApp cuando
             dejaste tu equipo.
           </p>
           <div className="mt-2">

@@ -1,6 +1,8 @@
 // Órdenes de servicio de ejemplo, compartidas por el panel admin y la página
 // de seguimiento. Se reemplazarán por datos reales cuando se defina el backend.
 
+import { normalizarCodigo } from "@/lib/codigoSeguimiento";
+
 export type EstadoOrden =
   | "Ingresado"
   | "En reparación"
@@ -13,7 +15,10 @@ export type EstadoOrden =
 export type EstadoPresupuesto = "Esperando respuesta" | "Aprobado" | "Pagado";
 
 export interface OrdenServicio {
+  /** Número interno correlativo, solo para el panel (ej. #0001). */
   id: string;
+  /** Código aleatorio que recibe el cliente para el seguimiento (ej. K7Q4-9XM2). */
+  codigo: string;
   cliente: string;
   rut: string;
   whatsapp: string;
@@ -34,7 +39,8 @@ export interface OrdenServicio {
 
 export const ORDENES_EJEMPLO: OrdenServicio[] = [
   {
-    id: "ZT-260101",
+    id: "#0001",
+    codigo: "9HDE-PPMV",
     cliente: "Pablo Mhuss",
     rut: "18.456.789-0",
     whatsapp: "+56912345678",
@@ -53,7 +59,8 @@ export const ORDENES_EJEMPLO: OrdenServicio[] = [
     },
   },
   {
-    id: "ZT-260102",
+    id: "#0002",
+    codigo: "2N4F-SF6T",
     cliente: "Arta Ete",
     rut: "19.222.333-4",
     whatsapp: "",
@@ -72,7 +79,8 @@ export const ORDENES_EJEMPLO: OrdenServicio[] = [
     },
   },
   {
-    id: "ZT-260103",
+    id: "#0003",
+    codigo: "XWEW-EZ7D",
     cliente: "Camila Rojas",
     rut: "20.111.444-5",
     whatsapp: "+56900000003",
@@ -92,7 +100,8 @@ export const ORDENES_EJEMPLO: OrdenServicio[] = [
     },
   },
   {
-    id: "ZT-260104",
+    id: "#0004",
+    codigo: "7KG4-438Q",
     cliente: "Diego Fuentes",
     rut: "17.555.666-7",
     whatsapp: "+56900000004",
@@ -111,7 +120,8 @@ export const ORDENES_EJEMPLO: OrdenServicio[] = [
     },
   },
   {
-    id: "ZT-260105",
+    id: "#0005",
+    codigo: "R94Y-7VRY",
     cliente: "Javiera Soto",
     rut: "21.333.222-1",
     whatsapp: "+56900000005",
@@ -130,7 +140,8 @@ export const ORDENES_EJEMPLO: OrdenServicio[] = [
     },
   },
   {
-    id: "ZT-260106",
+    id: "#0006",
+    codigo: "J9PB-KCS3",
     cliente: "Matías Pérez",
     rut: "19.888.777-6",
     whatsapp: "+56900000006",
@@ -149,7 +160,8 @@ export const ORDENES_EJEMPLO: OrdenServicio[] = [
     },
   },
   {
-    id: "ZT-260107",
+    id: "#0007",
+    codigo: "QEYY-HM7Y",
     cliente: "Fernanda Muñoz",
     rut: "18.999.000-2",
     whatsapp: "+56900000007",
@@ -169,19 +181,13 @@ export const ORDENES_EJEMPLO: OrdenServicio[] = [
   },
 ];
 
-function normalizarCodigo(codigo: string) {
-  return codigo.toUpperCase().replace(/[^A-Z0-9]/g, "");
-}
-
 /**
- * Busca una orden por su número. Acepta mayúsculas o minúsculas, espacios,
- * guiones y el número sin el prefijo "ZT" (por ejemplo "zt 260102" o "260102").
+ * Busca una orden por su código de seguimiento. Acepta mayúsculas o minúsculas,
+ * espacios y guiones (por ejemplo "k7q4 9xm2" o "K7Q4-9XM2"). Nunca busca por
+ * el número interno, que es fácil de adivinar.
  */
 export function buscarOrden(codigo: string): OrdenServicio | undefined {
   const buscado = normalizarCodigo(codigo);
   if (!buscado) return undefined;
-  return ORDENES_EJEMPLO.find((orden) => {
-    const id = normalizarCodigo(orden.id);
-    return id === buscado || id === `ZT${buscado}`;
-  });
+  return ORDENES_EJEMPLO.find((orden) => normalizarCodigo(orden.codigo) === buscado);
 }
