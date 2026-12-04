@@ -87,13 +87,14 @@ function resumenDe(estado: EstadoOrden) {
   }
 }
 
-/** Devuelve el seguimiento de una orden, o null si el número no existe. */
+/** Devuelve el seguimiento de una orden, o null si el código no existe. */
 export function obtenerSeguimiento(codigo: string): Seguimiento | null {
   const orden = buscarOrden(codigo);
   if (!orden) return null;
 
   return {
-    id: orden.id,
+    // Al cliente se le muestra su código, no el número interno de la orden.
+    id: orden.codigo,
     estado: orden.estado,
     ...resumenDe(orden.estado),
     pasos: pasosDe(orden.estado),

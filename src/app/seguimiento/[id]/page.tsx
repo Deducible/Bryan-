@@ -20,7 +20,7 @@ export const metadata: Metadata = {
 
 const titular = "font-titulo text-[clamp(32px,4.6vw,48px)] leading-[1.1] font-bold";
 
-// Con cacheComponents, el número de orden de la URL solo se conoce al momento
+// Con cacheComponents, el código de la URL solo se conoce al momento
 // de la visita, así que se lee dentro de <Suspense> y el resto se prerenderiza.
 export default function PaginaOrden({ params }: PageProps<"/seguimiento/[id]">) {
   return (
@@ -48,7 +48,7 @@ async function ContenidoOrden({ params }: { params: Promise<{ id: string }> }) {
       <BandaSeguimiento>
         <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
           <p className="text-primario-claro">
-            Orden <span className="font-semibold">{seguimiento.id}</span>
+            Código <span className="font-semibold">{seguimiento.id}</span>
           </p>
           <Link
             href="/seguimiento"
@@ -76,12 +76,12 @@ function OrdenNoEncontrada({ codigo }: { codigo: string }) {
     <>
       <BandaSeguimiento>
         <h1 className={titular}>
-          No encontramos la orden{" "}
+          No encontramos el código{" "}
           {/* inline-block evita que el código se corte en el guion */}
           <span className="inline-block break-all">{codigo}</span>
         </h1>
         <p className="max-w-[560px] text-lg text-claro">
-          Revisa que el número esté bien escrito e inténtalo de nuevo.
+          Revisa que el código esté bien escrito e inténtalo de nuevo.
         </p>
         <div className="mt-2">
           <BuscadorOrden valorInicial={codigo} />

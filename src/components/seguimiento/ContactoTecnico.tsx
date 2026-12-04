@@ -16,7 +16,7 @@ export default function ContactoTecnico({ id }: { id: string }) {
       <CardContent className="flex flex-col gap-5 py-(--card-spacing)">
         <p className="text-muted-foreground">
           Si tienes dudas sobre tu equipo o deseas contactarte con el técnico,
-          escríbele por WhatsApp. El mensaje ya incluye tu número de orden.
+          escríbele por WhatsApp. El mensaje ya incluye tu código de seguimiento.
         </p>
 
         <p className="text-sm">

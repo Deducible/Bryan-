@@ -29,7 +29,7 @@ export default function BuscadorOrden({ valorInicial = "" }: { valorInicial?: st
   return (
     <form onSubmit={buscar} noValidate className="flex flex-col gap-2.5">
       <Label htmlFor={idCampo} className="text-base font-semibold">
-        Número de orden
+        Código de seguimiento
       </Label>
       <div className="flex flex-col gap-3 sm:flex-row">
         <Input
@@ -39,7 +39,7 @@ export default function BuscadorOrden({ valorInicial = "" }: { valorInicial?: st
           autoComplete="off"
           autoCapitalize="characters"
           spellCheck={false}
-          placeholder="Ej: ZT-260102"
+          placeholder="Ej: K7Q4-9XM2"
           value={codigo}
           onChange={(evento) => setCodigo(evento.target.value)}
           aria-invalid={error || undefined}
@@ -55,7 +55,7 @@ export default function BuscadorOrden({ valorInicial = "" }: { valorInicial?: st
       </div>
       {error && (
         <p id={idError} role="alert" className="font-semibold text-white">
-          Escribe el número de orden para ver su estado.
+          Escribe el código de seguimiento para ver el estado.
         </p>
       )}
     </form>
